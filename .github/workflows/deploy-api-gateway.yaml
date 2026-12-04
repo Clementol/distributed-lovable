@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'api-gateway-0/**' # Only triggers if files in this directory change
+      - 'api-gateway/**' # Only triggers if files in this directory change
 
 env:
   # The base image name without the tag
