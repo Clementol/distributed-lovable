@@ -1,5 +1,12 @@
 # Distributed Lovable Architecture
 
+### Short Demo
+[![Lovable Demo](https://img.youtube.com/vi/WBuDtbqSy6M/0.jpg)](https://youtu.be/WBuDtbqSy6M)
+
+## Distributed Lovable Clone Architecture
+
+![Distributed Lovable Architecture](./lovable-architecture.png)
+
 ## Microservices
 
 | Microservice | Primary Responsibility | Database / Storage | Key Integrations | Cross-Service Calls (Feign) |
@@ -37,14 +44,11 @@
 | **Advisors & Tools** | `FileTreeContextAdvisor` (Injects current file tree into prompt), `CodeGenerationHelperTools` (Allows LLM to read specific files). |
 | **Feign Clients** | `WorkspaceClient` (To fetch file trees and file content for context), `AccountClient` (To verify AI daily token limits). |
 
-### Common Lib
 
+### Common Lib
 | Component in common-lib | What it does | Why it's needed |
 | :--- | :--- | :--- |
 | `JwtAuthFilter` | Extracts the Bearer token and populates the `SecurityContext`. | Every service authenticates requests locally, completely independent of the Gateway. |
 | `FeignClientInterceptor` | Automatically grabs the user's JWT from the context and attaches it to outbound Feign requests. | Allows the Intelligence service to call the Workspace service seamlessly as the logged-in user. |
 | **Shared DTOs** | `UserDto`, `PlanDto`, `FileTreeDto`, etc. | Prevents JPA `@Entity` classes from leaking across microservice boundaries. |
 
-![Distributed Lovable Architecture](./lovable-architecture.png)
-
-[![Lovable Demo](https://img.youtube.com/vi/WBuDtbqSy6M/0.jpg)](https://youtu.be/WBuDtbqSy6M)
